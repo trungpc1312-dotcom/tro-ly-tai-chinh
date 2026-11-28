@@ -84,7 +84,7 @@ export function EntrySheet({ editing, onClose }: { editing?: Transaction; onClos
                 <span className={`rounded-2xl p-0.5 ring-2 ${sel ? `ring-${tone}` : 'ring-transparent'}`}>
                   <CategoryBadge category={c} size={44} />
                 </span>
-                <span className={`text-[11px] leading-tight text-center ${sel ? 'font-semibold text-ink' : 'text-muted'}`}>{c.name}</span>
+                <span className={`text-[0.8125rem] leading-tight text-center ${sel ? 'font-semibold text-ink' : 'text-muted'}`}>{c.name}</span>
               </button>
             )
           })}

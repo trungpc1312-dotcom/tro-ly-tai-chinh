@@ -45,7 +45,7 @@ export default function App() {
 
       <nav className="bg-surface border-t border-line flex pb-safe">
         {TABS.map((t) => (
-          <button key={t.id} onClick={() => setTab(t.id)} className={`flex-1 flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] font-medium ${tab === t.id ? 'text-primary' : 'text-muted'}`} aria-current={tab === t.id ? 'page' : undefined}>
+          <button key={t.id} onClick={() => setTab(t.id)} className={`flex-1 flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[0.8125rem] font-medium ${tab === t.id ? 'text-primary' : 'text-muted'}`} aria-current={tab === t.id ? 'page' : undefined}>
             <Icon name={t.icon} className="w-6 h-6" />
             {t.label}
           </button>

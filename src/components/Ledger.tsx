@@ -58,11 +58,11 @@ export function Ledger({ onEdit }: { onEdit: (tx: Transaction) => void }) {
         <div className="num text-3xl font-bold mt-0.5">{balance < 0 ? '−' : ''}{money(Math.abs(balance))} ₫</div>
         <div className="flex gap-3 mt-4">
           <div className="flex-1 rounded-2xl bg-on-primary/15 px-3 py-2">
-            <div className="text-xs opacity-90">▲ Thu</div>
+            <div className="text-sm opacity-90">▲ Thu</div>
             <div className="num font-semibold">{money(income)}</div>
           </div>
           <div className="flex-1 rounded-2xl bg-on-primary/15 px-3 py-2">
-            <div className="text-xs opacity-90">▼ Chi</div>
+            <div className="text-sm opacity-90">▼ Chi</div>
             <div className="num font-semibold">{money(expense)}</div>
           </div>
         </div>
@@ -79,7 +79,7 @@ export function Ledger({ onEdit }: { onEdit: (tx: Transaction) => void }) {
       <div className="mt-5 flex flex-col gap-5">
         {days.map((day) => (
           <section key={day.date}>
-            <div className="flex justify-between items-baseline text-xs font-semibold text-muted uppercase tracking-wide mb-2 px-1">
+            <div className="flex justify-between items-baseline text-[0.8125rem] font-semibold text-muted uppercase tracking-wide mb-2 px-1">
               <span>{dayLabel(day.date)}</span>
               <span className={`num normal-case ${day.net >= 0 ? 'text-income' : 'text-expense'}`}>
                 {day.net >= 0 ? '+' : '−'}{money(Math.abs(day.net))}
@@ -93,7 +93,7 @@ export function Ledger({ onEdit }: { onEdit: (tx: Transaction) => void }) {
                     <CategoryBadge category={cat} />
                     <div className="flex-1 min-w-0">
                       <div className="font-medium truncate">{cat.name}</div>
-                      {t.note && <div className="text-xs text-muted truncate">{t.note}</div>}
+                      {t.note && <div className="text-sm text-muted truncate">{t.note}</div>}
                     </div>
                     <div className={`num font-semibold ${t.type === 'income' ? 'text-income' : 'text-expense'}`}>{signedMoney(t.amount, t.type)}</div>
                   </button>

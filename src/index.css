@@ -11,9 +11,10 @@
   --ink: 30 42 46; --muted: 102 118 123; --line: 220 235 239; --chip: 231 244 248;
   --income: 26 154 91; --expense: 224 83 61;
 }
+html { font-size: calc(16px * var(--font-scale, 1.125)); }
 html, body, #root { height: 100%; }
 body {
-  @apply bg-bg text-ink font-sans antialiased;
+  @apply bg-bg text-ink font-sans antialiased text-base;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }

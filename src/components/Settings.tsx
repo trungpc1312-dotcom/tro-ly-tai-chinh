@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useCategories } from '../hooks'
-import { THEMES, applyTheme } from '../themes'
+import { FONT_SCALES, THEMES, applyFontScale, applyTheme, savedFontScale } from '../themes'
 import type { Category, TxType } from '../types'
 import { CategoryBadge } from './CategoryBadge'
 import { CategoryEditor } from './CategoryEditor'
@@ -9,6 +9,7 @@ import { Icon } from './Icon'
 export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: string) => void }) {
   const { list } = useCategories()
   const [tab, setTab] = useState<TxType>('expense')
+  const [fontScale, setFontScale] = useState(savedFontScale)
   const [editing, setEditing] = useState<{ category?: Category } | null>(null)
   const cats = list.filter((c) => c.type === tab)
 
@@ -16,7 +17,7 @@ export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: 
     <div className="px-4 pb-28">
       <h1 className="text-2xl font-bold pt-4 pb-3">Cài đặt</h1>
 
-      <h2 className="text-xs font-semibold text-muted uppercase tracking-wide mb-2 px-1">Màu giao diện</h2>
+      <h2 className="text-[0.8125rem] font-semibold text-muted uppercase tracking-wide mb-2 px-1">Màu giao diện</h2>
       <div className="bg-surface rounded-2xl p-3 grid grid-cols-5 gap-2">
         {THEMES.map((t) => (
           <button
@@ -28,12 +29,27 @@ export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: 
             <span className={`w-11 h-11 rounded-full grid place-items-center ring-offset-2 ring-offset-surface ${themeId === t.id ? 'ring-2 ring-ink' : ''}`} style={{ background: t.swatch }}>
               {themeId === t.id && <Icon name="check" className="w-5 h-5 text-white" />}
             </span>
-            <span className="text-[11px] leading-tight text-center text-muted">{t.name}</span>
+            <span className="text-[0.8125rem] leading-tight text-center text-muted">{t.name}</span>
           </button>
         ))}
       </div>
 
-      <h2 className="text-xs font-semibold text-muted uppercase tracking-wide mt-6 mb-2 px-1">Danh mục</h2>
+      <h2 className="text-[0.8125rem] font-semibold text-muted uppercase tracking-wide mt-6 mb-2 px-1">Cỡ chữ</h2>
+      <div className="bg-surface rounded-2xl p-1.5 flex gap-1.5">
+        {FONT_SCALES.map((f, i) => (
+          <button
+            key={f.id}
+            onClick={() => { applyFontScale(f.id); setFontScale(f.id) }}
+            className={`flex-1 py-2 rounded-xl flex flex-col items-center ${fontScale === f.id ? 'bg-primary text-on-primary' : 'text-muted'}`}
+            aria-pressed={fontScale === f.id}
+          >
+            <span className="font-bold leading-none" style={{ fontSize: `${1 + i * 0.3}rem` }}>A</span>
+            <span className="text-[0.8125rem] mt-1">{f.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <h2 className="text-[0.8125rem] font-semibold text-muted uppercase tracking-wide mt-6 mb-2 px-1">Danh mục</h2>
       <div className="flex bg-chip rounded-2xl p-1 mb-3">
         {(['expense', 'income'] as const).map((k) => (
           <button key={k} onClick={() => setTab(k)} className={`flex-1 py-2 rounded-xl font-semibold ${tab === k ? 'bg-surface text-ink shadow-sm' : 'text-muted'}`}>

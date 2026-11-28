@@ -72,7 +72,7 @@ export function CategoryEditor({ category, newType, onClose }: { category?: Cate
             className="w-full max-w-xs text-center text-xl font-semibold bg-surface rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
           />
           {category && used > 0 && (
-            <div className="text-xs text-muted text-center">Đang dùng cho {used} khoản. Đổi tên, icon, màu sẽ cập nhật ở tất cả.</div>
+            <div className="text-sm text-muted text-center">Đang dùng cho {used} khoản. Đổi tên, icon, màu sẽ cập nhật ở tất cả.</div>
           )}
         </div>
 
@@ -100,7 +100,7 @@ export function CategoryEditor({ category, newType, onClose }: { category?: Cate
             </button>
           </div>
         )}
-        {category && used > 0 && <div className="text-xs text-muted text-center mt-2">Danh mục đã có khoản nên chỉ ẩn được, không xóa.</div>}
+        {category && used > 0 && <div className="text-sm text-muted text-center mt-2">Danh mục đã có khoản nên chỉ ẩn được, không xóa.</div>}
       </div>
 
       <div className="px-4 pb-3 pt-2">

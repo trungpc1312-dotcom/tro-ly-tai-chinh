@@ -50,3 +50,21 @@ export function applyTheme(id: string) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.vars.bg)
   try { localStorage.setItem('theme', theme.id) } catch { /* storage unavailable */ }
 }
+
+export const FONT_SCALES = [
+  { id: 'small', name: 'Nhỏ', scale: 1 },
+  { id: 'medium', name: 'Vừa', scale: 1.125 },
+  { id: 'large', name: 'Lớn', scale: 1.25 },
+] as const
+export const DEFAULT_FONT_SCALE = 'medium'
+
+export function savedFontScale() {
+  try { return localStorage.getItem('fontScale') ?? DEFAULT_FONT_SCALE } catch { return DEFAULT_FONT_SCALE }
+}
+
+/** Every size in the app is in rem, so changing the root size scales text, icons and buttons together. */
+export function applyFontScale(id: string) {
+  const fs = FONT_SCALES.find((f) => f.id === id) ?? FONT_SCALES[1]
+  document.documentElement.style.setProperty('--font-scale', String(fs.scale))
+  try { localStorage.setItem('fontScale', fs.id) } catch { /* storage unavailable */ }
+}
