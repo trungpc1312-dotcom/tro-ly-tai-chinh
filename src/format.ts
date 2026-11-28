@@ -10,16 +10,18 @@ export function signedMoney(n: number, type: 'income' | 'expense') {
 }
 
 /** Short form for tight spaces: 8.580.000 -> "8,58 tr" */
-export function shortMoney(n: number) {
+export function shortMoney(n: number, tight = false) {
   const a = Math.abs(n)
   const sign = n < 0 ? '−' : ''
-  if (a >= 1e9) return sign + trim(a / 1e9) + ' tỷ'
-  if (a >= 1e6) return sign + trim(a / 1e6) + ' tr'
-  if (a >= 1e3) return sign + trim(a / 1e3) + 'k'
+  const digits = tight ? 1 : 2
+  const sp = tight ? '' : ' '
+  if (a >= 1e9) return sign + trim(a / 1e9, digits) + sp + 'tỷ'
+  if (a >= 1e6) return sign + trim(a / 1e6, digits) + sp + 'tr'
+  if (a >= 1e3) return sign + trim(a / 1e3, 0) + 'k'
   return sign + money(a)
 }
-function trim(x: number) {
-  return x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+function trim(x: number, digits: number) {
+  return x.toLocaleString('vi-VN', { maximumFractionDigits: digits })
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')

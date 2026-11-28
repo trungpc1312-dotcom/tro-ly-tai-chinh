@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { Ledger } from './components/Ledger'
 import { EntrySheet } from './components/EntrySheet'
 import { Settings } from './components/Settings'
-import { ComingSoon } from './components/ComingSoon'
+import { Reports } from './components/Reports'
+import { Calendar } from './components/Calendar'
 import { Icon } from './components/Icon'
 import { DEFAULT_THEME } from './themes'
+import { today } from './format'
 import type { Transaction } from './types'
 
 type Tab = 'ledger' | 'reports' | 'calendar' | 'settings'
@@ -21,21 +23,22 @@ function savedTheme() {
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('ledger')
-  const [sheet, setSheet] = useState<{ editing?: Transaction } | null>(null)
+  const [sheet, setSheet] = useState<{ editing?: Transaction; date?: string } | null>(null)
+  const [calDate, setCalDate] = useState(today)
   const [themeId, setThemeId] = useState(savedTheme)
 
   return (
     <div className="h-full flex flex-col max-w-md mx-auto relative">
       <main className="flex-1 overflow-y-auto pt-safe">
         {tab === 'ledger' && <Ledger onEdit={(t) => setSheet({ editing: t })} />}
-        {tab === 'reports' && <ComingSoon icon="📊" title="Báo cáo tuần, tháng, năm" />}
-        {tab === 'calendar' && <ComingSoon icon="📅" title="Lịch thu chi" />}
+        {tab === 'reports' && <Reports />}
+        {tab === 'calendar' && <Calendar selected={calDate} onSelect={setCalDate} onEdit={(t) => setSheet({ editing: t })} />}
         {tab === 'settings' && <Settings themeId={themeId} onTheme={setThemeId} />}
       </main>
 
-      {tab === 'ledger' && (
+      {(tab === 'ledger' || tab === 'calendar') && (
         <button
-          onClick={() => setSheet({})}
+          onClick={() => setSheet(tab === 'calendar' ? { date: calDate } : {})}
           className="absolute right-5 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] w-16 h-16 rounded-full bg-primary text-on-primary shadow-xl shadow-primary/40 grid place-items-center active:scale-95 transition-transform"
           aria-label="Thêm khoản"
         >
@@ -52,7 +55,7 @@ export default function App() {
         ))}
       </nav>
 
-      {sheet && <EntrySheet editing={sheet.editing} onClose={() => setSheet(null)} />}
+      {sheet && <EntrySheet editing={sheet.editing} defaultDate={sheet.date} onClose={() => setSheet(null)} />}
     </div>
   )
 }

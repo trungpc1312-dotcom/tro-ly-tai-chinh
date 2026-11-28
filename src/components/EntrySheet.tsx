@@ -8,12 +8,12 @@ import { Icon } from './Icon'
 
 const MAX_DIGITS = 12
 
-export function EntrySheet({ editing, onClose }: { editing?: Transaction; onClose: () => void }) {
+export function EntrySheet({ editing, defaultDate, onClose }: { editing?: Transaction; defaultDate?: string; onClose: () => void }) {
   const { list } = useCategories()
   const [type, setType] = useState<TxType>(editing?.type ?? 'expense')
   const [digits, setDigits] = useState(editing ? String(editing.amount) : '')
   const [categoryId, setCategoryId] = useState<number | undefined>(editing?.categoryId)
-  const [date, setDate] = useState(editing?.date ?? today())
+  const [date, setDate] = useState(editing?.date ?? defaultDate ?? today())
   const [note, setNote] = useState(editing?.note ?? '')
   const [confirmDelete, setConfirmDelete] = useState(false)
 
