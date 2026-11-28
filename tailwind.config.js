@@ -17,7 +17,7 @@ export default {
         expense: v('expense'),
       },
       fontFamily: {
-        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['var(--font-family, "Be Vietnam Pro")', '"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
     },
   },

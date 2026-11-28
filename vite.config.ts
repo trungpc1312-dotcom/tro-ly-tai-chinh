@@ -11,7 +11,11 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2,png,svg}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg}'],
+        // Only the alphabets Vietnamese text needs are stored for offline use.
+        globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,math,symbols,devanagari}-*'],
+      },
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Trợ lý tài chính',

@@ -11,7 +11,7 @@
   --ink: 30 42 46; --muted: 102 118 123; --line: 220 235 239; --chip: 231 244 248;
   --income: 26 154 91; --expense: 224 83 61;
 }
-html { font-size: calc(16px * var(--font-scale, 1.125)); }
+html { font-size: calc(16px * var(--font-scale, 1.125) * var(--font-adjust, 1)); }
 html, body, #root { height: 100%; }
 body {
   @apply bg-bg text-ink font-sans antialiased text-base;
@@ -21,6 +21,11 @@ body {
 .num { font-variant-numeric: tabular-nums; }
 .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
 .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+/* Thin faces (Nunito) are drawn one weight step heavier so numbers stay easy to read. */
+[data-heavier] body { font-weight: 500; }
+[data-heavier] .font-medium { font-weight: 600; }
+[data-heavier] .font-semibold { font-weight: 700; }
+[data-heavier] .font-bold { font-weight: 800; }
 button { -webkit-user-select: none; user-select: none; }
 :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
