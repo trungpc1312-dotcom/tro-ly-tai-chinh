@@ -6,6 +6,7 @@ import { dayLabel, money, monthRange, signedMoney } from '../format'
 import type { Transaction } from '../types'
 import { CategoryBadge } from './CategoryBadge'
 import { Icon } from './Icon'
+import { BackupBanner } from './BackupBanner'
 
 export function Ledger({ onEdit }: { onEdit: (tx: Transaction) => void }) {
   const now = new Date()
@@ -67,6 +68,8 @@ export function Ledger({ onEdit }: { onEdit: (tx: Transaction) => void }) {
           </div>
         </div>
       </div>
+
+      {isCurrent && <BackupBanner />}
 
       {txs && days.length === 0 && (
         <div className="text-center text-muted py-16">

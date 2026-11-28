@@ -5,6 +5,8 @@ import type { Category, TxType } from '../types'
 import { CategoryBadge } from './CategoryBadge'
 import { CategoryEditor } from './CategoryEditor'
 import { Icon } from './Icon'
+import { DataSection } from './DataSection'
+import { InstallCard } from './InstallCard'
 
 export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: string) => void }) {
   const { list } = useCategories()
@@ -16,6 +18,7 @@ export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: 
   return (
     <div className="px-4 pb-28">
       <h1 className="text-2xl font-bold pt-4 pb-3">Cài đặt</h1>
+      <InstallCard />
 
       <h2 className="text-[0.8125rem] font-semibold text-muted uppercase tracking-wide mb-2 px-1">Màu giao diện</h2>
       <div className="bg-surface rounded-2xl p-3 grid grid-cols-5 gap-2">
@@ -71,6 +74,9 @@ export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: 
           Thêm danh mục
         </button>
       </div>
+
+      <DataSection />
+      <div className="text-center text-[0.8125rem] text-muted mt-6">Trợ lý tài chính · dữ liệu chỉ lưu trên máy này</div>
 
       {editing && <CategoryEditor category={editing.category} newType={tab} onClose={() => setEditing(null)} />}
     </div>
