@@ -1,0 +1,27 @@
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: 43 168 201; --on-primary: 255 255 255; --bg: 242 250 252; --surface: 255 255 255;
+  --ink: 30 42 46; --muted: 102 118 123; --line: 220 235 239; --chip: 231 244 248;
+  --income: 26 154 91; --expense: 224 83 61;
+}
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+.num { font-variant-numeric: tabular-nums; }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+button { -webkit-user-select: none; user-select: none; }
+:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+.sheet-up { animation: sheet-up .22s ease-out; }
+@media (prefers-reduced-motion: reduce) { .sheet-up { animation: none; } }

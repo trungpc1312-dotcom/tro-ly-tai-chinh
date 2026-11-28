@@ -1,0 +1,62 @@
+import { useState } from 'react'
+import { useCategories } from '../hooks'
+import { THEMES, applyTheme } from '../themes'
+import type { Category, TxType } from '../types'
+import { CategoryBadge } from './CategoryBadge'
+import { CategoryEditor } from './CategoryEditor'
+import { Icon } from './Icon'
+
+export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: string) => void }) {
+  const { list } = useCategories()
+  const [tab, setTab] = useState<TxType>('expense')
+  const [editing, setEditing] = useState<{ category?: Category } | null>(null)
+  const cats = list.filter((c) => c.type === tab)
+
+  return (
+    <div className="px-4 pb-28">
+      <h1 className="text-2xl font-bold pt-4 pb-3">Cài đặt</h1>
+
+      <h2 className="text-xs font-semibold text-muted uppercase tracking-wide mb-2 px-1">Màu giao diện</h2>
+      <div className="bg-surface rounded-2xl p-3 grid grid-cols-5 gap-2">
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => { applyTheme(t.id); onTheme(t.id) }}
+            className="flex flex-col items-center gap-1.5"
+            aria-pressed={themeId === t.id}
+          >
+            <span className={`w-11 h-11 rounded-full grid place-items-center ring-offset-2 ring-offset-surface ${themeId === t.id ? 'ring-2 ring-ink' : ''}`} style={{ background: t.swatch }}>
+              {themeId === t.id && <Icon name="check" className="w-5 h-5 text-white" />}
+            </span>
+            <span className="text-[11px] leading-tight text-center text-muted">{t.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <h2 className="text-xs font-semibold text-muted uppercase tracking-wide mt-6 mb-2 px-1">Danh mục</h2>
+      <div className="flex bg-chip rounded-2xl p-1 mb-3">
+        {(['expense', 'income'] as const).map((k) => (
+          <button key={k} onClick={() => setTab(k)} className={`flex-1 py-2 rounded-xl font-semibold ${tab === k ? 'bg-surface text-ink shadow-sm' : 'text-muted'}`}>
+            {k === 'expense' ? 'Chi' : 'Thu'}
+          </button>
+        ))}
+      </div>
+      <div className="bg-surface rounded-2xl divide-y divide-line">
+        {cats.map((c) => (
+          <button key={c.id} onClick={() => setEditing({ category: c })} className={`w-full flex items-center gap-3 px-3 py-2.5 text-left ${c.hidden ? 'opacity-50' : ''}`}>
+            <CategoryBadge category={c} size={36} />
+            <span className="flex-1 font-medium">{c.name}</span>
+            {c.hidden && <Icon name="eyeOff" className="w-4 h-4 text-muted" />}
+            <Icon name="pencil" className="w-4 h-4 text-muted" />
+          </button>
+        ))}
+        <button onClick={() => setEditing({})} className="w-full flex items-center gap-3 px-3 py-3 text-primary font-semibold">
+          <span className="w-9 h-9 rounded-2xl border-2 border-dashed border-primary/50 grid place-items-center"><Icon name="plus" className="w-5 h-5" /></span>
+          Thêm danh mục
+        </button>
+      </div>
+
+      {editing && <CategoryEditor category={editing.category} newType={tab} onClose={() => setEditing(null)} />}
+    </div>
+  )
+}
