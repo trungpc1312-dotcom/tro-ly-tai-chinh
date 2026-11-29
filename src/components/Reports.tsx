@@ -6,7 +6,7 @@ import { money, shortMoney, today } from '../format'
 import { getPeriod, PREV_LABEL, type PeriodKind } from '../period'
 import type { Category, Transaction, TxType } from '../types'
 import { Bars } from './Bars'
-import { CategoryBadge } from './CategoryBadge'
+import { CategoryBadge, CategoryIcon } from './CategoryBadge'
 import { Donut, type Slice } from './Donut'
 import { Icon } from './Icon'
 
@@ -105,7 +105,7 @@ export function Reports() {
         </div>
         {rows.length === 0 ? (
           <div className="text-center text-muted py-8">
-            <div className="text-5xl mb-2" aria-hidden="true">{breakdown === 'expense' ? '🧾' : '💰'}</div>
+            <div className="flex justify-center mb-2" aria-hidden="true"><CategoryIcon emoji={breakdown === 'expense' ? '🧾' : '💰'} size="3rem" /></div>
             Chưa có khoản {breakdown === 'expense' ? 'chi' : 'thu'} nào trong kỳ này
           </div>
         ) : (

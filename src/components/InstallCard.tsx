@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { isIOS, useInstall } from '../install'
+import { CategoryIcon } from './CategoryBadge'
 
 /** Shown in Settings until the app runs from the home screen. */
 export function InstallCard() {
@@ -8,7 +9,7 @@ export function InstallCard() {
   if (installed) return null
   return (
     <div className="bg-primary text-on-primary rounded-2xl p-4 flex items-center gap-3 mb-2">
-      <span className="text-3xl" aria-hidden="true">📲</span>
+      <span aria-hidden="true"><CategoryIcon emoji="📲" size="2.25rem" /></span>
       <div className="flex-1">
         <div className="font-semibold">Cài lên màn hình chính</div>
         {showHelp ? (

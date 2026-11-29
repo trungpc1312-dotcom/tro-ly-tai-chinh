@@ -4,7 +4,7 @@ import { db } from '../db'
 import { FALLBACK_CATEGORY, useCategories } from '../hooks'
 import { dayLabel, money, monthRange, signedMoney } from '../format'
 import type { Transaction } from '../types'
-import { CategoryBadge } from './CategoryBadge'
+import { CategoryBadge, CategoryIcon } from './CategoryBadge'
 import { Icon } from './Icon'
 import { BackupBanner } from './BackupBanner'
 
@@ -73,7 +73,7 @@ export function Ledger({ onEdit }: { onEdit: (tx: Transaction) => void }) {
 
       {txs && days.length === 0 && (
         <div className="text-center text-muted py-16">
-          <div className="text-6xl mb-3" aria-hidden="true">🪙</div>
+          <div className="flex justify-center mb-3" aria-hidden="true"><CategoryIcon emoji="🪙" size="4rem" /></div>
           <div className="font-medium text-ink">Chưa có khoản nào</div>
           <div className="text-sm mt-1">Bấm nút + để ghi khoản đầu tiên</div>
         </div>

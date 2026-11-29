@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db'
 import type { Category, TxType } from '../types'
-import { CategoryBadge } from './CategoryBadge'
+import { CategoryBadge, CategoryIcon } from './CategoryBadge'
 import { Icon } from './Icon'
 
 const ICONS = [
@@ -84,8 +84,8 @@ export function CategoryEditor({ category, newType, onClose }: { category?: Cate
 
         <div className="grid grid-cols-8 gap-1.5">
           {ICONS.map((i) => (
-            <button key={i} onClick={() => setIcon(i)} className={`aspect-square rounded-xl text-2xl grid place-items-center ${icon === i ? 'bg-primary/20 ring-2 ring-primary' : 'bg-surface'}`} aria-pressed={icon === i}>
-              {i}
+            <button key={i} onClick={() => setIcon(i)} className={`aspect-square rounded-xl grid place-items-center ${icon === i ? 'bg-primary/30 ring-2 ring-accent' : 'bg-surface'}`} aria-pressed={icon === i}>
+              <CategoryIcon emoji={i} size="1.75rem" />
             </button>
           ))}
         </div>

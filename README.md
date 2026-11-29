@@ -21,4 +21,4 @@ React + TypeScript + Vite, Tailwind CSS, Dexie (IndexedDB), vite-plugin-pwa.
 - [x] Giai đoạn 1: nhập thu chi, sổ theo ngày, sửa/xóa, quản lý danh mục, 5 màu giao diện
 - [x] Giai đoạn 2: báo cáo tuần/tháng/năm, lịch
 - [x] Giai đoạn 3: offline hoàn chỉnh, sao lưu/khôi phục, đưa lên GitHub Pages
-- [ ] Giai đoạn 4: bộ icon minh họa, kiểm thử, phát hành
+- [x] Giai đoạn 4: bộ icon minh họa (Fluent Emoji 3D, MIT), kiểm thử, phát hành

@@ -3,7 +3,7 @@ import { db } from '../db'
 import { useCategories } from '../hooks'
 import { addDays, dayLabel, money, today } from '../format'
 import type { Transaction, TxType } from '../types'
-import { CategoryBadge } from './CategoryBadge'
+import { CategoryBadge, CategoryIcon } from './CategoryBadge'
 import { Icon } from './Icon'
 
 const MAX_DIGITS = 12
@@ -97,7 +97,7 @@ export function EntrySheet({ editing, defaultDate, onClose }: { editing?: Transa
             </button>
           ))}
           <label className={`shrink-0 relative px-3 py-1.5 rounded-full text-sm font-medium flex items-center gap-1 ${!dateChips.includes(date) ? 'bg-primary text-on-primary' : 'bg-chip text-muted'}`}>
-            📅 {dateChips.includes(date) ? 'Ngày khác' : dayLabel(date)}
+            <CategoryIcon emoji="📅" size="1.1rem" /> {dateChips.includes(date) ? 'Ngày khác' : dayLabel(date)}
             <input
               id="entry-date"
               type="date"
@@ -143,7 +143,7 @@ export function EntrySheet({ editing, defaultDate, onClose }: { editing?: Transa
       {confirmDelete && (
         <div className="fixed inset-0 z-40 bg-black/40 grid place-items-end" onClick={() => setConfirmDelete(false)}>
           <div className="w-full bg-surface rounded-t-3xl p-5 pb-safe sheet-up" onClick={(e) => e.stopPropagation()}>
-            <div className="text-center text-5xl" aria-hidden="true">🗑️</div>
+            <div className="flex justify-center" aria-hidden="true"><CategoryIcon emoji="🗑️" size="3rem" /></div>
             <div className="text-center font-semibold text-lg mt-2">Xóa khoản này?</div>
             <div className="flex gap-3 mt-5 mb-3">
               <button onClick={() => setConfirmDelete(false)} className="flex-1 h-12 rounded-2xl bg-chip font-semibold">Giữ lại</button>

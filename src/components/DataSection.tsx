@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db'
 import { exportBackup, exportCsv, readBackup, restoreBackup, type BackupFile } from '../backup'
 import { Icon } from './Icon'
+import { CategoryIcon } from './CategoryBadge'
 
 function fmtDate(ms: number) {
   const d = new Date(ms)
@@ -44,7 +45,7 @@ export function DataSection() {
       <h2 className="text-[0.8125rem] font-semibold text-muted uppercase tracking-wide mt-6 mb-2 px-1">Dữ liệu</h2>
       <div className="bg-surface rounded-2xl divide-y divide-line">
         <button onClick={async () => flash(`Đã lưu file sao lưu (${await exportBackup()} khoản)`)} className="w-full flex items-center gap-3 px-3 py-3 text-left">
-          <span className="w-10 h-10 rounded-2xl bg-primary/15 grid place-items-center text-xl" aria-hidden="true">💾</span>
+          <span className="w-10 h-10 rounded-2xl bg-primary/15 grid place-items-center" aria-hidden="true"><CategoryIcon emoji="💾" size="1.5rem" /></span>
           <span className="flex-1">
             <span className="block font-medium">Sao lưu ra file</span>
             <span className="block text-sm text-muted">
@@ -54,7 +55,7 @@ export function DataSection() {
           <Icon name="chevronRight" className="w-5 h-5 text-muted" />
         </button>
         <button onClick={() => fileRef.current?.click()} className="w-full flex items-center gap-3 px-3 py-3 text-left">
-          <span className="w-10 h-10 rounded-2xl bg-chip grid place-items-center text-xl" aria-hidden="true">📂</span>
+          <span className="w-10 h-10 rounded-2xl bg-chip grid place-items-center" aria-hidden="true"><CategoryIcon emoji="📂" size="1.5rem" /></span>
           <span className="flex-1">
             <span className="block font-medium">Khôi phục từ file</span>
             <span className="block text-sm text-muted">Dùng khi đổi điện thoại</span>
@@ -62,7 +63,7 @@ export function DataSection() {
           <Icon name="chevronRight" className="w-5 h-5 text-muted" />
         </button>
         <button onClick={async () => flash(`Đã xuất ${await exportCsv()} khoản ra file Excel`)} className="w-full flex items-center gap-3 px-3 py-3 text-left">
-          <span className="w-10 h-10 rounded-2xl bg-chip grid place-items-center text-xl" aria-hidden="true">📊</span>
+          <span className="w-10 h-10 rounded-2xl bg-chip grid place-items-center" aria-hidden="true"><CategoryIcon emoji="📊" size="1.5rem" /></span>
           <span className="flex-1">
             <span className="block font-medium">Xuất file Excel (CSV)</span>
             <span className="block text-sm text-muted">Mở bằng Excel hoặc Google Sheets</span>
@@ -75,7 +76,7 @@ export function DataSection() {
       {pending && (
         <div className="fixed inset-0 z-40 bg-black/40 grid place-items-end" onClick={() => setPending(null)}>
           <div className="w-full max-w-md mx-auto bg-surface rounded-t-3xl p-5 pb-safe sheet-up" onClick={(e) => e.stopPropagation()}>
-            <div className="text-center text-5xl" aria-hidden="true">📂</div>
+            <div className="flex justify-center" aria-hidden="true"><CategoryIcon emoji="📂" size="3rem" /></div>
             <div className="text-center font-semibold text-lg mt-2">Khôi phục từ file này?</div>
             <div className="text-center text-muted mt-1">
               File ngày {fmtDate(Date.parse(pending.exportedAt))}, có {pending.transactions.length} khoản.

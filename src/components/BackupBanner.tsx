@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { backupDue, exportBackup, snoozeBackup } from '../backup'
+import { CategoryIcon } from './CategoryBadge'
 
 /** Gentle monthly reminder on the ledger so data survives a lost or reset phone. */
 export function BackupBanner() {
@@ -8,7 +9,7 @@ export function BackupBanner() {
   if (!due) return null
   return (
     <div className="mt-3 bg-surface rounded-2xl p-3 flex items-center gap-3 ring-1 ring-line">
-      <span className="text-2xl" aria-hidden="true">💾</span>
+      <span aria-hidden="true"><CategoryIcon emoji="💾" size="1.75rem" /></span>
       <div className="flex-1 text-sm">
         <div className="font-semibold">Đã hơn 1 tháng chưa sao lưu</div>
         <div className="text-muted">Lưu file để không mất dữ liệu khi đổi máy</div>
