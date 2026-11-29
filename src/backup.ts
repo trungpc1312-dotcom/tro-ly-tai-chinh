@@ -33,7 +33,7 @@ export async function exportBackup() {
     categories: await db.categories.toArray(),
     transactions: await db.transactions.toArray(),
   }
-  download(`tro-ly-tai-chinh-${today()}.json`, JSON.stringify(data), 'application/json')
+  download(`finance-assistant-${today()}.json`, JSON.stringify(data), 'application/json')
   await setSetting('lastBackup', Date.now())
   return data.transactions.length
 }
@@ -47,7 +47,7 @@ export async function readBackup(file: File): Promise<BackupFile> {
     throw new Error('File không đọc được. Hãy chọn file .json do app này tạo ra.')
   }
   if (data?.format !== FORMAT || !Array.isArray(data.categories) || !Array.isArray(data.transactions)) {
-    throw new Error('Đây không phải file sao lưu của Trợ lý tài chính.')
+    throw new Error('Đây không phải file sao lưu của Finance Assistant.')
   }
   if (data.version > VERSION) throw new Error('File sao lưu được tạo từ bản app mới hơn. Hãy cập nhật app rồi thử lại.')
   const catIds = new Set(data.categories.map((c) => c.id))

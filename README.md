@@ -1,4 +1,4 @@
-# Trợ lý tài chính
+# Finance Assistant
 
 Ứng dụng ghi thu chi cá nhân, chạy trên điện thoại như app (PWA), dữ liệu lưu ngay trên máy.
 

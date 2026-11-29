@@ -18,8 +18,8 @@ export default defineConfig({
       },
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Trợ lý tài chính',
-        short_name: 'Tài chính',
+        name: 'Finance Assistant',
+        short_name: 'Finance Assistant',
         description: 'Ghi thu chi hằng ngày, xem báo cáo tuần, tháng, năm.',
         lang: 'vi',
         theme_color: '#2BA8C9',

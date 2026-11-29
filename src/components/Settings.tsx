@@ -96,7 +96,7 @@ export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: 
       </div>
 
       <DataSection />
-      <div className="text-center text-[0.8125rem] text-muted mt-6">Trợ lý tài chính · dữ liệu chỉ lưu trên máy này</div>
+      <div className="text-center text-[0.8125rem] text-muted mt-6">Finance Assistant · dữ liệu chỉ lưu trên máy này</div>
 
       {editing && <CategoryEditor category={editing.category} newType={tab} onClose={() => setEditing(null)} />}
     </div>
