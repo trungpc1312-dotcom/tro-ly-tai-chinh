@@ -1,4 +1,4 @@
-type Vars = Record<'primary' | 'on-primary' | 'accent' | 'bg' | 'surface' | 'ink' | 'muted' | 'line' | 'chip' | 'income' | 'expense', string>
+type Vars = Record<'primary' | 'on-primary' | 'on-tone' | 'accent' | 'bg' | 'surface' | 'ink' | 'muted' | 'line' | 'chip' | 'income' | 'expense', string>
 
 export interface Theme {
   id: string
@@ -18,7 +18,8 @@ export interface Theme {
 const tile = (w: number, h: number, body: string, opacity = 0.14) =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><g opacity='${opacity}'>${body}</g></svg>`)}")`
 
-const light = { ink: '#2B2F3A', muted: '#666A7A', 'on-primary': '#2B2F3A', surface: '#FFFFFF', income: '#2B8A5C', expense: '#D2523F' }
+// Income/expense are dark enough for 4.5:1 on both white cards and the pastel page background.
+const light = { ink: '#2B2F3A', muted: '#585C6B', 'on-primary': '#2B2F3A', 'on-tone': '#FFFFFF', surface: '#FFFFFF', income: '#21754C', expense: '#B13F2D' }
 
 export const THEMES: Theme[] = [
   {
@@ -50,7 +51,7 @@ export const THEMES: Theme[] = [
     id: 'night', name: 'Đêm pastel', dark: true, bg: ['#24243A', '#1E2A36'], card: ['#8E7CC3', '#5FB7A6'],
     pattern: tile(90, 90, `<g fill='#C9C2F5'><path d='M20 10l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z'/><circle cx='65' cy='30' r='1.5'/><circle cx='45' cy='70' r='2'/><circle cx='80' cy='78' r='1'/></g>`, 0.2),
     vars: {
-      ink: '#ECEAF6', muted: '#A9A7C0', 'on-primary': '#1E1E2E', primary: '#B9A8F0', accent: '#C9BCF7', bg: '#24243A',
+      ink: '#ECEAF6', muted: '#A9A7C0', 'on-primary': '#1E1E2E', 'on-tone': '#1E1E2E', primary: '#B9A8F0', accent: '#C9BCF7', bg: '#24243A',
       surface: '#2E2E48', line: '#3B3B58', chip: '#38385A', income: '#7FDDB0', expense: '#FF9A8A',
     },
   },

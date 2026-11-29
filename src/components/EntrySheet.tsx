@@ -60,7 +60,7 @@ export function EntrySheet({ editing, defaultDate, onClose }: { editing?: Transa
             <button
               key={k}
               onClick={() => switchType(k)}
-              className={`flex-1 py-2 rounded-xl font-semibold transition-colors ${type === k ? (k === 'income' ? 'bg-income text-white' : 'bg-expense text-white') : 'text-muted'}`}
+              className={`flex-1 py-2 rounded-xl font-semibold transition-colors ${type === k ? (k === 'income' ? 'bg-income text-on-tone' : 'bg-expense text-on-tone') : 'text-muted'}`}
             >
               {k === 'expense' ? 'Chi' : 'Thu'}
             </button>
@@ -90,7 +90,7 @@ export function EntrySheet({ editing, defaultDate, onClose }: { editing?: Transa
           })}
         </div>
 
-        <div className="flex gap-2 mt-4 overflow-x-auto">
+        <div className="flex flex-wrap gap-2 mt-4">
           {dateChips.map((d) => (
             <button key={d} onClick={() => setDate(d)} className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-medium ${date === d ? 'bg-primary text-on-primary' : 'bg-chip text-muted'}`}>
               {dayLabel(d)}
@@ -134,7 +134,7 @@ export function EntrySheet({ editing, defaultDate, onClose }: { editing?: Transa
         <button
           onClick={save}
           disabled={!canSave}
-          className={`mt-2 w-full h-12 rounded-2xl font-bold text-white text-lg bg-${tone} disabled:opacity-40 flex items-center justify-center gap-2`}
+          className={`mt-2 w-full h-12 rounded-2xl font-bold text-on-tone text-lg bg-${tone} disabled:opacity-40 flex items-center justify-center gap-2`}
         >
           <Icon name="check" /> Lưu
         </button>
@@ -147,7 +147,7 @@ export function EntrySheet({ editing, defaultDate, onClose }: { editing?: Transa
             <div className="text-center font-semibold text-lg mt-2">Xóa khoản này?</div>
             <div className="flex gap-3 mt-5 mb-3">
               <button onClick={() => setConfirmDelete(false)} className="flex-1 h-12 rounded-2xl bg-chip font-semibold">Giữ lại</button>
-              <button onClick={remove} className="flex-1 h-12 rounded-2xl bg-expense text-white font-semibold">Xóa</button>
+              <button onClick={remove} className="flex-1 h-12 rounded-2xl bg-expense text-on-tone font-semibold">Xóa</button>
             </div>
           </div>
         </div>

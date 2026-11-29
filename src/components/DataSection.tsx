@@ -90,7 +90,7 @@ export function DataSection() {
       )}
 
       {toast && (
-        <div role="status" className={`fixed left-4 right-4 bottom-[calc(80px+env(safe-area-inset-bottom,0px))] z-50 max-w-md mx-auto rounded-2xl px-4 py-3 shadow-lg text-white ${toast.error ? 'bg-expense' : 'bg-ink'}`}>
+        <div role="status" className={`fixed left-4 right-4 bottom-[calc(80px+env(safe-area-inset-bottom,0px))] z-50 max-w-md mx-auto rounded-2xl px-4 py-3 shadow-lg ${toast.error ? 'bg-expense text-on-tone' : 'bg-ink text-bg'}`}>
           {toast.text}
         </div>
       )}

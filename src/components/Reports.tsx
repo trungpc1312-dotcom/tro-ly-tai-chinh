@@ -97,7 +97,7 @@ export function Reports() {
           <h2 className="font-semibold">Tiền {breakdown === 'expense' ? 'đi' : 'đến từ'} đâu</h2>
           <div className="flex bg-chip rounded-xl p-0.5 text-sm">
             {(['expense', 'income'] as const).map((k) => (
-              <button key={k} onClick={() => { setBreakdown(k); setActiveCat(undefined) }} className={`px-3 py-1 rounded-lg font-semibold ${breakdown === k ? (k === 'income' ? 'bg-income text-white' : 'bg-expense text-white') : 'text-muted'}`}>
+              <button key={k} onClick={() => { setBreakdown(k); setActiveCat(undefined) }} className={`px-3 py-1 rounded-lg font-semibold ${breakdown === k ? (k === 'income' ? 'bg-income text-on-tone' : 'bg-expense text-on-tone') : 'text-muted'}`}>
                 {k === 'expense' ? 'Chi' : 'Thu'}
               </button>
             ))}

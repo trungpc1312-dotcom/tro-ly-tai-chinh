@@ -9,7 +9,7 @@
 :root {
   --primary: 43 168 201; --on-primary: 255 255 255; --bg: 242 250 252; --surface: 255 255 255;
   --ink: 30 42 46; --muted: 102 118 123; --line: 220 235 239; --chip: 231 244 248;
-  --income: 43 138 92; --expense: 210 82 63; --accent: 180 73 127;
+  --income: 43 138 92; --expense: 210 82 63; --accent: 180 73 127; --on-tone: 255 255 255;
 }
 html { font-size: calc(16px * var(--font-scale, 1.125) * var(--font-adjust, 1)); }
 html, body, #root { height: 100%; }

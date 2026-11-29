@@ -115,7 +115,7 @@ export function CategoryEditor({ category, newType, onClose }: { category?: Cate
             <div className="text-center font-semibold text-lg">Xóa danh mục “{category?.name}”?</div>
             <div className="flex gap-3 mt-5 mb-3">
               <button onClick={() => setConfirm(false)} className="flex-1 h-12 rounded-2xl bg-chip font-semibold">Giữ lại</button>
-              <button onClick={remove} className="flex-1 h-12 rounded-2xl bg-expense text-white font-semibold">Xóa</button>
+              <button onClick={remove} className="flex-1 h-12 rounded-2xl bg-expense text-on-tone font-semibold">Xóa</button>
             </div>
           </div>
         </div>

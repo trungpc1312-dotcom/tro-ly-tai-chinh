@@ -7,6 +7,7 @@ export default {
       colors: {
         primary: v('primary'),
         accent: v('accent'),
+        'on-tone': v('on-tone'),
         'on-primary': v('on-primary'),
         bg: v('bg'),
         surface: v('surface'),
