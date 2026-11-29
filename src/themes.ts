@@ -1,53 +1,83 @@
+type Vars = Record<'primary' | 'on-primary' | 'accent' | 'bg' | 'surface' | 'ink' | 'muted' | 'line' | 'chip' | 'income' | 'expense', string>
+
 export interface Theme {
   id: string
   name: string
-  swatch: string
   dark?: boolean
-  /** Hex values; converted to "r g b" CSS variables. */
-  vars: Record<'primary' | 'on-primary' | 'bg' | 'surface' | 'ink' | 'muted' | 'line' | 'chip' | 'income' | 'expense', string>
+  /** Two pastel tones the page background fades between. */
+  bg: [string, string]
+  /** Two tones for the balance card gradient. */
+  card: [string, string]
+  /** Small SVG tile drawn faintly over the background. */
+  pattern: string
+  /** Hex values; converted to "r g b" CSS variables. `accent` is a deeper primary for text and icons. */
+  vars: Vars
 }
 
-const light = { surface: '#FFFFFF', ink: '#1E2A2E', muted: '#66767B', income: '#1A9A5B', expense: '#E0533D', 'on-primary': '#FFFFFF' }
+/** Wraps SVG shapes in a tile, faded so the pattern stays in the background. */
+const tile = (w: number, h: number, body: string, opacity = 0.14) =>
+  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><g opacity='${opacity}'>${body}</g></svg>`)}")`
+
+const light = { ink: '#2B2F3A', muted: '#666A7A', 'on-primary': '#2B2F3A', surface: '#FFFFFF', income: '#2B8A5C', expense: '#D2523F' }
 
 export const THEMES: Theme[] = [
   {
-    id: 'sky', name: 'Xanh biển nhạt', swatch: '#2BA8C9',
-    vars: { ...light, primary: '#2BA8C9', bg: '#F2FAFC', line: '#DCEBEF', chip: '#E7F4F8' },
+    id: 'candy', name: 'Kẹo bông', bg: ['#FCE4F1', '#E1EEFC'], card: ['#F9B8D8', '#B9D8F8'],
+    pattern: tile(90, 60, `<g fill='#B07AA8'><circle cx='20' cy='22' r='7'/><circle cx='29' cy='18' r='9'/><circle cx='39' cy='23' r='6'/><rect x='18' y='22' width='24' height='7' rx='3.5'/><circle cx='70' cy='48' r='3'/></g>`),
+    vars: { ...light, primary: '#F4A8CC', accent: '#B4497F', bg: '#FCE4F1', line: '#F0DDE8', chip: '#FBEAF3' },
   },
   {
-    id: 'coral', name: 'Cam san hô', swatch: '#F2704E',
-    vars: { ...light, primary: '#F2704E', bg: '#FFF6F2', line: '#F5E1D9', chip: '#FDEDE6', expense: '#D2402A' },
+    id: 'mint', name: 'Vườn bạc hà', bg: ['#E3F6EA', '#FFF8D6'], card: ['#A8E3BE', '#FFE98F'],
+    pattern: tile(64, 64, `<g fill='#5E9C6E'><path d='M14 30c6-12 18-14 22-14-2 10-10 20-22 14z'/><path d='M44 56c4-8 12-9 15-9-1 7-7 13-15 9z'/></g>`),
+    vars: { ...light, primary: '#93D9AE', accent: '#2F7D4E', bg: '#E3F6EA', line: '#DCEDDF', chip: '#E9F7EE' },
   },
   {
-    id: 'sprout', name: 'Xanh lá mạ', swatch: '#3FA34D',
-    vars: { ...light, primary: '#3FA34D', bg: '#F4FAF2', line: '#DDEBD9', chip: '#E8F4E5', income: '#16803F' },
+    id: 'peach', name: 'Hoàng hôn đào', bg: ['#FFE6DA', '#EEE4FA'], card: ['#FFC2A6', '#D3BFF2'],
+    pattern: tile(80, 80, `<g fill='none' stroke='#C08772' stroke-width='2'><circle cx='40' cy='40' r='10'/><circle cx='40' cy='40' r='22'/></g>`),
+    vars: { ...light, primary: '#FFB497', accent: '#B4573A', bg: '#FFE6DA', line: '#F2E0DA', chip: '#FFEEE6' },
   },
   {
-    id: 'blush', name: 'Hồng phấn', swatch: '#E86A9A',
-    vars: { ...light, primary: '#E86A9A', bg: '#FFF5F9', line: '#F4DDE6', chip: '#FCEAF1' },
+    id: 'sky', name: 'Bầu trời sớm', bg: ['#E2EFFF', '#E3F8F1'], card: ['#B4D4FB', '#AEE8D4'],
+    pattern: tile(70, 70, `<g fill='#6C8FC4'><path d='M18 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/><circle cx='52' cy='46' r='1.8'/><circle cx='40' cy='18' r='1.2'/><path d='M50 54l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/></g>`),
+    vars: { ...light, primary: '#9EC7F7', accent: '#3567A8', bg: '#E2EFFF', line: '#DCE7F3', chip: '#EAF2FD' },
   },
   {
-    id: 'graphite', name: 'Than chì', swatch: '#2F3640', dark: true,
+    id: 'passion', name: 'Kem chanh dây', bg: ['#FFF7D6', '#FFE6DC'], card: ['#FFE68A', '#FFB8A0'],
+    pattern: tile(24, 24, `<path d='M-6 30L30 -6M-6 6L6 -6M18 30L30 18' stroke='#C9A24A' stroke-width='3'/>`),
+    vars: { ...light, primary: '#FFD36E', accent: '#9A6A0A', bg: '#FFF7D6', line: '#F3E8D2', chip: '#FFF5DE' },
+  },
+  {
+    id: 'night', name: 'Đêm pastel', dark: true, bg: ['#24243A', '#1E2A36'], card: ['#8E7CC3', '#5FB7A6'],
+    pattern: tile(90, 90, `<g fill='#C9C2F5'><path d='M20 10l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z'/><circle cx='65' cy='30' r='1.5'/><circle cx='45' cy='70' r='2'/><circle cx='80' cy='78' r='1'/></g>`, 0.2),
     vars: {
-      primary: '#5CC6E0', 'on-primary': '#12181D', bg: '#1E232A', surface: '#2F3640', ink: '#EEF1F4',
-      muted: '#A3ADB8', line: '#3E4752', chip: '#3A424D', income: '#4CC98A', expense: '#FF7D68',
+      ink: '#ECEAF6', muted: '#A9A7C0', 'on-primary': '#1E1E2E', primary: '#B9A8F0', accent: '#C9BCF7', bg: '#24243A',
+      surface: '#2E2E48', line: '#3B3B58', chip: '#38385A', income: '#7FDDB0', expense: '#FF9A8A',
     },
   },
 ]
 
-export const DEFAULT_THEME = 'sky'
+export const DEFAULT_THEME = 'candy'
 
 function hexToTriplet(hex: string) {
   const h = hex.replace('#', '')
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).join(' ')
 }
 
+export function themeById(id: string) {
+  return THEMES.find((t) => t.id === id) ?? THEMES[0]
+}
+
+/** Older saved choices (the five plain colors) fall back to the default pastel theme. */
 export function applyTheme(id: string) {
-  const theme = THEMES.find((t) => t.id === id) ?? THEMES[0]
+  const theme = themeById(id)
   const root = document.documentElement
   for (const [k, v] of Object.entries(theme.vars)) root.style.setProperty(`--${k}`, hexToTriplet(v))
+  root.style.setProperty('--bg-image', `${theme.pattern}, linear-gradient(160deg, ${theme.bg[0]}, ${theme.bg[1]})`)
+  root.style.setProperty('--card-image', `linear-gradient(135deg, ${theme.card[0]}, ${theme.card[1]})`)
+  root.style.setProperty('--card-shadow', theme.card[0] + '66')
+  root.style.setProperty('--hero-chip', theme.dark ? 'rgb(255 255 255 / 0.14)' : 'rgb(255 255 255 / 0.42)')
   root.style.colorScheme = theme.dark ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.vars.bg)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.bg[0])
   try { localStorage.setItem('theme', theme.id) } catch { /* storage unavailable */ }
 }
 

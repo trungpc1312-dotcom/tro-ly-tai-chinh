@@ -48,21 +48,21 @@ export function Ledger({ onEdit }: { onEdit: (tx: Transaction) => void }) {
 
   return (
     <div className="px-4 pb-32">
-      <div className="flex items-center justify-between pt-3 pb-2">
+      <div className="flex items-center justify-between pt-0 pb-2">
         <button onClick={() => shift(-1)} className="p-2 -ml-2 text-muted" aria-label="Tháng trước"><Icon name="chevronLeft" /></button>
         <div className="font-semibold">Tháng {ym.m + 1}/{ym.y}</div>
         <button onClick={() => shift(1)} disabled={isCurrent} className="p-2 -mr-2 text-muted disabled:opacity-30" aria-label="Tháng sau"><Icon name="chevronRight" /></button>
       </div>
 
-      <div className="rounded-3xl bg-primary text-on-primary p-5 shadow-lg shadow-primary/20">
+      <div className="rounded-3xl hero text-ink p-5">
         <div className="text-sm opacity-90">Còn lại</div>
         <div className="num text-3xl font-bold mt-0.5">{balance < 0 ? '−' : ''}{money(Math.abs(balance))} ₫</div>
         <div className="flex gap-3 mt-4">
-          <div className="flex-1 rounded-2xl bg-on-primary/15 px-3 py-2">
+          <div className="flex-1 rounded-2xl bg-[var(--hero-chip)] px-3 py-2">
             <div className="text-sm opacity-90">▲ Thu</div>
             <div className="num font-semibold">{money(income)}</div>
           </div>
-          <div className="flex-1 rounded-2xl bg-on-primary/15 px-3 py-2">
+          <div className="flex-1 rounded-2xl bg-[var(--hero-chip)] px-3 py-2">
             <div className="text-sm opacity-90">▼ Chi</div>
             <div className="num font-semibold">{money(expense)}</div>
           </div>

@@ -9,7 +9,7 @@ import { DataSection } from './DataSection'
 import { FONTS, applyFont, loadAllFonts, savedFont } from '../fontChoice'
 import { InstallCard } from './InstallCard'
 
-export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: string) => void }) {
+export function Settings({ themeId, onTheme, onClose }: { themeId: string; onTheme: (id: string) => void; onClose: () => void }) {
   const { list } = useCategories()
   const [tab, setTab] = useState<TxType>('expense')
   const [fontScale, setFontScale] = useState(savedFontScale)
@@ -19,23 +19,31 @@ export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: 
   const cats = list.filter((c) => c.type === tab)
 
   return (
-    <div className="px-4 pb-28">
-      <h1 className="text-2xl font-bold pt-4 pb-3">Cài đặt</h1>
+    <div className="fixed inset-0 z-20 bg-bg flex flex-col pt-safe sheet-up" role="dialog" aria-modal="true" aria-label="Cài đặt">
+      <div className="flex items-center px-3 pt-2 pb-1 max-w-md mx-auto w-full">
+        <h1 className="flex-1 text-2xl font-bold px-1">Cài đặt</h1>
+        <button onClick={onClose} className="p-2 text-muted" aria-label="Đóng cài đặt"><Icon name="close" /></button>
+      </div>
+      <div className="flex-1 overflow-y-auto">
+      <div className="px-4 pb-12 pb-safe max-w-md mx-auto">
       <InstallCard />
 
       <h2 className="text-[0.8125rem] font-semibold text-muted uppercase tracking-wide mb-2 px-1">Màu giao diện</h2>
-      <div className="bg-surface rounded-2xl p-3 grid grid-cols-5 gap-2">
+      <div className="grid grid-cols-3 gap-2">
         {THEMES.map((t) => (
           <button
             key={t.id}
             onClick={() => { applyTheme(t.id); onTheme(t.id) }}
-            className="flex flex-col items-center gap-1.5"
+            className={`rounded-2xl overflow-hidden ring-2 text-left ${themeId === t.id ? 'ring-accent' : 'ring-transparent'}`}
             aria-pressed={themeId === t.id}
           >
-            <span className={`w-11 h-11 rounded-full grid place-items-center ring-offset-2 ring-offset-surface ${themeId === t.id ? 'ring-2 ring-ink' : ''}`} style={{ background: t.swatch }}>
-              {themeId === t.id && <Icon name="check" className="w-5 h-5 text-white" />}
+            <span className="block h-16 relative" style={{ backgroundImage: `${t.pattern}, linear-gradient(160deg, ${t.bg[0]}, ${t.bg[1]})` }}>
+              <span className="absolute left-2 right-2 bottom-2 h-6 rounded-lg" style={{ backgroundImage: `linear-gradient(135deg, ${t.card[0]}, ${t.card[1]})` }} />
+              {themeId === t.id && (
+                <span className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-surface text-accent grid place-items-center"><Icon name="check" className="w-4 h-4" /></span>
+              )}
             </span>
-            <span className="text-[0.8125rem] leading-tight text-center text-muted">{t.name}</span>
+            <span className="block bg-surface px-2 py-1.5 text-[0.8125rem] font-medium leading-tight">{t.name}</span>
           </button>
         ))}
       </div>
@@ -89,14 +97,17 @@ export function Settings({ themeId, onTheme }: { themeId: string; onTheme: (id: 
             <Icon name="pencil" className="w-4 h-4 text-muted" />
           </button>
         ))}
-        <button onClick={() => setEditing({})} className="w-full flex items-center gap-3 px-3 py-3 text-primary font-semibold">
-          <span className="w-9 h-9 rounded-2xl border-2 border-dashed border-primary/50 grid place-items-center"><Icon name="plus" className="w-5 h-5" /></span>
+        <button onClick={() => setEditing({})} className="w-full flex items-center gap-3 px-3 py-3 text-accent font-semibold">
+          <span className="w-9 h-9 rounded-2xl border-2 border-dashed border-accent/50 grid place-items-center"><Icon name="plus" className="w-5 h-5" /></span>
           Thêm danh mục
         </button>
       </div>
 
       <DataSection />
       <div className="text-center text-[0.8125rem] text-muted mt-6">Finance Assistant · dữ liệu chỉ lưu trên máy này</div>
+
+      </div>
+      </div>
 
       {editing && <CategoryEditor category={editing.category} newType={tab} onClose={() => setEditing(null)} />}
     </div>

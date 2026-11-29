@@ -6,6 +6,7 @@ export default {
     extend: {
       colors: {
         primary: v('primary'),
+        accent: v('accent'),
         'on-primary': v('on-primary'),
         bg: v('bg'),
         surface: v('surface'),

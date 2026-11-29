@@ -67,7 +67,7 @@ export function Reports() {
 
   return (
     <div className="px-4 pb-28">
-      <div className="flex bg-chip rounded-2xl p-1 mt-3">
+      <div className="flex bg-chip rounded-2xl p-1 mt-1">
         {KINDS.map((k) => (
           <button key={k.id} onClick={() => { setKind(k.id); setOffset(0) }} className={`flex-1 py-2 rounded-xl font-semibold ${kind === k.id ? 'bg-surface text-ink shadow-sm' : 'text-muted'}`}>
             {k.label}

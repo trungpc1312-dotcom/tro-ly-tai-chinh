@@ -18,7 +18,7 @@ export function InstallCard() {
         ) : <div className="text-sm opacity-90">Mở nhanh như app, dùng được khi mất mạng</div>}
       </div>
       {!showHelp && (
-        <button onClick={() => (canPrompt ? prompt() : setShowHelp(true))} className="bg-on-primary text-primary font-semibold rounded-xl px-3 py-2 shrink-0">
+        <button onClick={() => (canPrompt ? prompt() : setShowHelp(true))} className="bg-surface text-accent font-semibold rounded-xl px-3 py-2 shrink-0">
           Cài
         </button>
       )}

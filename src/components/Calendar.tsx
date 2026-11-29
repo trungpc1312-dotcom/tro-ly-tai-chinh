@@ -44,7 +44,7 @@ export function Calendar({ selected, onSelect, onEdit }: { selected: string; onS
 
   return (
     <div className="px-4 pb-32">
-      <div className="flex items-center justify-between pt-3 pb-1">
+      <div className="flex items-center justify-between pt-0 pb-1">
         <button onClick={() => shift(-1)} className="p-2 -ml-2 text-muted" aria-label="Tháng trước"><Icon name="chevronLeft" /></button>
         <div className="text-center">
           <div className="font-semibold">Tháng {ym.m + 1}/{ym.y}</div>
