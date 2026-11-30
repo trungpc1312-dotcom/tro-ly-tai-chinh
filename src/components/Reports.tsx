@@ -6,6 +6,7 @@ import { money, shortMoney, today } from '../format'
 import { getPeriod, PREV_LABEL, type PeriodKind } from '../period'
 import type { Category, Transaction, TxType } from '../types'
 import { Bars } from './Bars'
+import { Cumulative } from './Cumulative'
 import { CategoryBadge, CategoryIcon } from './CategoryBadge'
 import { Donut, type Slice } from './Donut'
 import { Icon } from './Icon'
@@ -123,15 +124,15 @@ export function Reports() {
 
       <section className="mt-5 bg-surface rounded-3xl p-4">
         <div className="flex items-center justify-between mb-2">
-          <h2 className="font-semibold">{kind === 'year' ? 'Thu và chi mỗi tháng' : 'Chi mỗi ngày'}</h2>
-          {kind === 'year' && (
-            <div className="flex gap-3 text-sm text-muted">
-              <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-income inline-block" />Thu</span>
-              <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-expense inline-block" />Chi</span>
-            </div>
-          )}
+          <h2 className="font-semibold">{kind === 'year' ? 'Thu và chi mỗi tháng' : 'Thu và chi cộng dồn'}</h2>
+          <div className="flex gap-3 text-sm text-muted">
+            <span className="flex items-center gap-1"><i className={`w-2.5 ${kind === 'year' ? 'h-2.5 rounded-sm' : 'h-1 rounded-full'} bg-income inline-block`} />Thu</span>
+            <span className="flex items-center gap-1"><i className={`w-2.5 ${kind === 'year' ? 'h-2.5 rounded-sm' : 'h-1 rounded-full'} bg-expense inline-block`} />Chi</span>
+          </div>
         </div>
-        <Bars key={period.start} data={bars} series={kind === 'year' ? 'both' : 'expense'} highlight={highlight} />
+        {kind === 'year'
+          ? <Bars key={period.start} data={bars} series="both" highlight={highlight} />
+          : <Cumulative key={period.start} data={bars} today={t} />}
       </section>
     </div>
   )
