@@ -24,7 +24,7 @@ function sum(txs: Transaction[], type: TxType) {
 }
 
 export function Reports() {
-  const [kind, setKind] = useState<PeriodKind>('month')
+  const [kind, setKind] = useState<PeriodKind>('week')
   const [offset, setOffset] = useState(0)
   const [breakdown, setBreakdown] = useState<TxType>('expense')
   const [activeCat, setActiveCat] = useState<string | number | undefined>()
